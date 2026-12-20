@@ -191,7 +191,7 @@ public final class BuddyModel: ObservableObject {
 
     public func requestConfirm(id: String, summary: String, countdown: Double) {
         confirm = Confirm(id: id, summary: summary, total: max(1, countdown), start: clock())
-        set(state: .waiting, text: "Waiting for you")
+        set(state: .waiting, text: "等待你的操作")
         Announcer.shared.announce("Freefall wants to \(summary.lowercased()) in \(Int(countdown)) seconds", high: true)
     }
 

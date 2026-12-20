@@ -234,22 +234,22 @@ public enum DrawColor {
     }
 }
 
-/// Words for the history list ("Drew a box \"Save\"").
+/// Words for the history list ("画了一个方框「Save」").
 public enum DrawWords {
     public static func done(_ d: DrawSpec) -> String {
         let what: String
         switch d.shape {
-        case .box, .highlight: what = "Highlighted"
-        case .circle, .ellipse: what = "Circled"
-        case .line: what = "Drew a line"
-        case .arrow: what = "Drew an arrow"
-        case .stroke, .pen: what = "Drew"
-        case .marker: what = "Marked"
-        case .step: what = "Showed step \(d.step ?? 1)"
-        case .label, .text: what = "Labelled"
-        case .card: what = "Showed a note"
-        case .erase: return "Erased a drawing"
-        case .answer: return "Answered"
+        case .box, .highlight: what = "已高亮"
+        case .circle, .ellipse: what = "已画圈"
+        case .line: what = "画了一条线"
+        case .arrow: what = "画了一个箭头"
+        case .stroke, .pen: what = "已绘制"
+        case .marker: what = "已标记"
+        case .step: what = "展示了第 \(d.step ?? 1) 步"
+        case .label, .text: what = "已标注"
+        case .card: what = "展示了一条备注"
+        case .erase: return "擦除了一处绘图"
+        case .answer: return "已回答"
         }
         guard let t = d.text, !t.isEmpty, d.shape != .card else { return what }
         return "\(what) \"\(t.prefix(40))\""
@@ -360,7 +360,7 @@ public struct DrawBoard: Equatable, Sendable {
         return items.remove(at: i)
     }
 
-    /// Every drawing on `window`, e.g. the menu's "Erase drawings in this window".
+    /// Every drawing on `window`, e.g. the menu's "擦除此窗口中的绘图".
     @discardableResult
     public mutating func dismiss(window: UInt32) -> [DrawItem] {
         let hit = items.filter { $0.window == window }

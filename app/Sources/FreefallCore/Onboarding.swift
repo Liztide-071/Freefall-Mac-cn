@@ -24,7 +24,7 @@ public enum OnboardingStep: Int, CaseIterable, Sendable, Comparable {
     public var name: String {
         switch self {
         case .agent: return "Agent"
-        case .share: return "What is sent"
+        case .share: return "发送什么"
         case .permissions: return "Permissions"
         case .voice: return "Voice"
         case .practice: return "Practice"
@@ -102,10 +102,10 @@ public struct OnboardingFlow: Equatable, Sendable {
 
     public static let tabCount = OnboardingTab.allCases.count
 
-    /// "Step 2 of 3", or "Practice" after the three steps.
+    /// "第 2 步，共 3 步", or "Practice" after the three steps.
     public var position: String {
-        guard let tab = step.tab else { return "Practice, optional" }
-        return "Step \(tab.number) of \(Self.tabCount)"
+        guard let tab = step.tab else { return "练习（可选）" }
+        return "第 \(tab.number) 步，共 \(Self.tabCount) 步"
     }
 
     public var canGoBack: Bool { step != .agent && !finished }

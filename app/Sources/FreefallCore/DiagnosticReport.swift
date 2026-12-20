@@ -63,9 +63,8 @@ public enum DiagnosticReport {
     }
 
     /// What the user is told before copying.
-    public static let contents = "Copies the app and macOS versions, mode, model name, which permissions are on, "
-        + "whether a key is saved, the last task's state, and error lines from the brain logs, for a GitHub issue. "
-        + "No keys, no request text and nothing seen on screen."
+    public static let contents = "复制应用和 macOS 版本、模式、模型名称、哪些权限已开启、是否已保存密钥、最后任务的状态，"
+        + "以及大脑日志中的错误行，用于提交 GitHub 问题。不含密钥、不含请求文字、不含任何屏幕内容。"
 
     /// Lines kept from each log, newest last.
     public static let logLines = 200
@@ -76,25 +75,25 @@ public enum DiagnosticReport {
     public static func text(_ f: Facts, logs: [(name: String, text: String)], secrets: [String],
                             home: String = NSHomeDirectory()) -> String {
         func clean(_ s: String) -> String { scrub(s, secrets: secrets, home: home) }
-        var out = ["Freefall report (no keys, no request text, no screen content)", ""]
-        out.append("App: \(f.appVersion)")
-        out.append("macOS: \(f.macOS)")
-        out.append("Mac: \(f.macModel)")
-        out.append("Mode: \(f.mode), capture: \(f.captureMode)")
-        out.append("Model: \(clean(f.provider)) / \(clean(f.model)), key: \(f.modelKey)")
-        out.append("Brain: \(clean(f.brain))")
+        var out = ["Freefall 报告（不含密钥、不含请求文字、不含屏幕内容）", ""]
+        out.append("应用：\(f.appVersion)")
+        out.append("macOS：\(f.macOS)")
+        out.append("Mac：\(f.macModel)")
+        out.append("模式：\(f.mode)，捕获：\(f.captureMode)")
+        out.append("模型：\(clean(f.provider)) / \(clean(f.model))，密钥：\(f.modelKey)")
+        out.append("大脑：\(clean(f.brain))")
         let p = f.permissions
-        out.append("Screen Recording: preflight \(onOff(p.screenRecording)), frames seen \(yesNo(p.screenFramesSeen))")
-        out.append("Accessibility: \(onOff(p.accessibility))")
-        out.append("Microphone: \(p.microphone.rawValue)")
+        out.append("屏幕录制：预检 \(onOff(p.screenRecording))，帧可见 \(yesNo(p.screenFramesSeen))")
+        out.append("辅助功能：\(onOff(p.accessibility))")
+        out.append("麦克风：\(p.microphone.rawValue)")
         if let t = f.lastTask {
-            out.append(String(format: "Last task: %@, %@ mode, %d steps, %.1f s", t.state, t.mode, t.steps, t.seconds))
+            out.append(String(format: "最后任务：%@，%@ 模式，%d 步，%.1f 秒", t.state, t.mode, t.steps, t.seconds))
         }
-        if let problem = f.lastProblem { out.append("Last problem: \(clean(problem))") }
+        if let problem = f.lastProblem { out.append("最后问题：\(clean(problem))") }
         for log in logs {
             let kept = safeLines(log.text, secrets: secrets, home: home)
             out.append("")
-            out.append("--- \(log.name): \(kept.lines.count) lines kept, \(kept.left) left out ---")
+            out.append("--- \(log.name)：保留 \(kept.lines.count) 行，省略 \(kept.left) 行 ---")
             out.append(contentsOf: kept.lines)
         }
         return out.joined(separator: "\n") + "\n"
@@ -181,6 +180,6 @@ public enum DiagnosticReport {
         return t
     }
 
-    static func onOff(_ b: Bool) -> String { b ? "on" : "off" }
-    static func yesNo(_ b: Bool) -> String { b ? "yes" : "no" }
+    static func onOff(_ b: Bool) -> String { b ? "开" : "关" }
+    static func yesNo(_ b: Bool) -> String { b ? "是" : "否" }
 }

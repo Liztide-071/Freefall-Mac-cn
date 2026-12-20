@@ -33,7 +33,7 @@ public struct KillSwitch: Sendable {
     /// Feed an Esc key-down at time `t` (seconds). True if this one triggers the stop.
     public mutating func onEscape(at t: Double) -> Bool {
         if let last = lastEscape, t - last >= 0, t - last <= window {
-            trigger("Esc pressed twice")
+            trigger("连按两次 Esc")
             lastEscape = nil
             return true
         }
@@ -155,7 +155,7 @@ public struct InputArbiter: Sendable {
     public func idleFor(now: Double) -> Double { lastUserInput.map { now - $0 } ?? .infinity }
 }
 
-/// How much pointer motion counts as "you took control" (Settings > Safety).
+/// How much pointer motion counts as "你已接管控制" (Settings > Safety).
 /// Gamepad and assistive pointers (head pointers, joysticks, eye trackers)
 /// drift and jitter by themselves, which Standard can read as a takeover.
 ///
@@ -179,17 +179,17 @@ public enum PointerTolerance: String, CaseIterable, Codable, Sendable {
 
     public var title: String {
         switch self {
-        case .sensitive: return "Sensitive"
-        case .standard: return "Standard"
-        case .assistive: return "Assistive"
+        case .sensitive: return "灵敏"
+        case .standard: return "标准"
+        case .assistive: return "辅助"
         }
     }
 
     public var note: String {
         switch self {
-        case .sensitive: return "The smallest pointer move stops a task."
-        case .standard: return "A short pointer move stops a task."
-        case .assistive: return "For gamepad, head and other assistive pointers: drift is ignored, a deliberate move still stops a task."
+        case .sensitive: return "最轻微的鼠标移动都会停止任务。"
+        case .standard: return "轻微的鼠标移动会停止任务。"
+        case .assistive: return "对于手柄、头部等辅助指针：漂移会被忽略，故意的移动仍会停止任务。"
         }
     }
 

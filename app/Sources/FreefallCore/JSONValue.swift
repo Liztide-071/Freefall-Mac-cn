@@ -18,7 +18,7 @@ public enum JSONValue: Codable, Equatable, Sendable {
         if let s = try? c.decode(String.self) { self = .string(s); return }
         if let a = try? c.decode([JSONValue].self) { self = .array(a); return }
         if let o = try? c.decode([String: JSONValue].self) { self = .object(o); return }
-        throw DecodingError.dataCorruptedError(in: c, debugDescription: "not JSON")
+        throw DecodingError.dataCorruptedError(in: c, debugDescription: "不是 JSON")
     }
 
     public func encode(to encoder: Encoder) throws {

@@ -42,7 +42,7 @@ public enum BrainLaunch {
 
     public static let providers: [Provider] = [
         Provider(name: "OpenRouter", vendor: "openrouter", keyAccount: "OPENROUTER_API_KEY",
-                 defaultModel: "anthropic/claude-haiku-5.5", keyHint: "One key for many models: openrouter.ai/keys"),
+                 defaultModel: "anthropic/claude-haiku-5.5", keyHint: "一把密钥用于多个模型：openrouter.ai/keys"),
         Provider(name: "OpenAI", vendor: "openai", keyAccount: "OPENAI_API_KEY",
                  defaultModel: "gpt-6-luna", keyHint: "platform.openai.com/api-keys"),
         Provider(name: "Anthropic", vendor: "anthropic", keyAccount: "ANTHROPIC_API_KEY",
@@ -52,11 +52,11 @@ public enum BrainLaunch {
         Provider(name: "DeepSeek", vendor: "deepseek", keyAccount: "DEEPSEEK_API_KEY",
                  defaultModel: "deepseek-flash", keyHint: "platform.deepseek.com/api_keys"),
         Provider(name: "Local", vendor: "ollama", keyAccount: nil,
-                 defaultModel: "qwen3-vl:4b-instruct", keyHint: "Runs on this Mac with Ollama, no key needed"),
+                 defaultModel: "qwen3-vl:4b-instruct", keyHint: "在本机用 Ollama 运行，无需密钥"),
         Provider(name: ChatGPTPlan.providerName, vendor: "chatgpt", keyAccount: nil,
-                 defaultModel: "default", keyHint: "Uses your own Codex CLI (codex login), no API key"),
+                 defaultModel: "default", keyHint: "使用你自己的 Codex CLI（codex login），无需 API 密钥"),
         Provider(name: "Demo", vendor: "fake", keyAccount: nil,
-                 defaultModel: "demo", keyHint: "A scripted model for a first look: no key, no network"),
+                 defaultModel: "demo", keyHint: "用于初体验的脚本模型：无需密钥、无需网络"),
     ]
 
     /// Every Keychain account the app can store (Settings > Models > API keys).
@@ -143,22 +143,21 @@ public enum BrainLaunch {
     /// would start. That program gets no session.
     public static func foreignListenerNote(url: String) -> String {
         let place = localEndpoint(url).map { "port \($0.port)" } ?? "the brain's port"
-        return "A Freefall brain this app did not start is using \(place), so Freefall did not connect to it. "
-            + "Quit that brain, or to use a brain you started yourself, turn off Start the brain automatically "
-            + "in Settings > Brain."
+        return "一个并非本应用启动的 Freefall 大脑正在占用 \(place)，因此 Freefall 未连接它。 "
+            + "请退出该大脑；或者若要用你自己启动的大脑，请在 设置 > 大脑 中关闭「自动启动大脑」。"
     }
 
     /// The brain URL's port and the next `count` are all held by other programs.
     public static func portsTakenMessage(port: Int, count: Int) -> String {
-        "Port \(port) and the next \(count) are used by other programs (not a Freefall brain), so Freefall's brain "
-            + "could not start. Quit one of them (to see which: lsof -nP -iTCP:\(port) -sTCP:LISTEN), "
-            + "or set another port in Settings > Brain."
+        "端口 \(port) 及其后 \(count) 个端口被其它程序占用（不是 Freefall 大脑），因此 Freefall 大脑无法启动。 "
+            + "请退出其中一个（查看方法：lsof -nP -iTCP:\(port) -sTCP:LISTEN），"
+            + "或在 设置 > 大脑 中设置其它端口。"
     }
 
     /// What the app says when auto-start is on but the brain it started is
     /// not there to prove itself; it opens no session then.
-    public static let ownBrainMissingNote = "The brain Freefall started is not running, so Freefall did not connect. Retry, "
-        + "or to use a brain you started yourself, turn off Start the brain automatically in Settings > Brain."
+    public static let ownBrainMissingNote = "Freefall 启动的大脑未运行，因此 Freefall 未连接。请重试；"
+        + "或者若要用你自己启动的大脑，请在 设置 > 大脑 中关闭「自动启动大脑」。"
 
     /// Constant-time comparison of two proofs.
     public static func proofsMatch(_ a: String, _ b: String) -> Bool {
@@ -182,9 +181,9 @@ public enum BrainLaunch {
     /// in the app are not pushed to it.
     public static func externalBrainNote(brainURL: String, provider name: String, keySaved: Bool) -> String {
         let p = provider(named: name)
-        var note = "Using the brain already running at \(brainURL)."
+        var note = "正在使用已在 \(brainURL) 运行的大脑。"
         if let account = p.keyAccount, keySaved {
-            note += " Your \(p.name) key is saved in Freefall, but this brain was started outside the app and uses its own environment (\(account))."
+            note += " 你的 \(p.name) 密钥已保存在 Freefall 中，但此大脑是在应用外启动的，使用它自己的环境（\(account)）。"
         }
         return note
     }
@@ -374,9 +373,9 @@ public enum BrainLaunch {
 
         /// Shown in Settings > Voice; English names, codes as Whisper takes them.
         public static let languages: [(code: String, name: String)] = [
-            ("", "Detect automatically"), ("en", "English"), ("es", "Spanish"), ("fr", "French"),
-            ("de", "German"), ("pt", "Portuguese (Brazil)"), ("ar", "Arabic"), ("hi", "Hindi"),
-            ("zh", "Chinese"), ("ja", "Japanese"), ("ko", "Korean"), ("ru", "Russian"),
+            ("", "自动检测"), ("en", "英语"), ("es", "西班牙语"), ("fr", "法语"),
+            ("de", "德语"), ("pt", "葡萄牙语（巴西）"), ("ar", "阿拉伯语"), ("hi", "印地语"),
+            ("zh", "中文"), ("ja", "日语"), ("ko", "韩语"), ("ru", "俄语"),
         ]
 
         /// Extra `serve` arguments. Only known codes pass, so a stored value

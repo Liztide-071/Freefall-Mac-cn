@@ -2,7 +2,7 @@ import Foundation
 import FreefallClient
 import FreefallCore
 
-/// "Copy a report" (Settings > About, and the card that shows a problem).
+/// "复制报告" (Settings > About, and the card that shows a problem).
 /// What goes in, and what never does, is `DiagnosticReport`'s job; this
 /// gathers the app's side of it.
 extension AppState {
@@ -44,7 +44,7 @@ extension AppState {
     }
 
     func copyReport() {
-        answerNote = pasteboard.write(diagnosticReport()) ? "Report copied" : "Could not copy"
+        answerNote = pasteboard.write(diagnosticReport()) ? "报告已复制" : "无法复制"
     }
 
     static func macModel() -> String {

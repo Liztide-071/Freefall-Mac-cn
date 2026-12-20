@@ -198,7 +198,7 @@ public final class BrainProcess {
     }
 
     /// A Freefall brain upgrades a WebSocket on any path and closes one on a
-    /// path other than /v1/session with 1008 "expected /v1/session"
+    /// path other than /v1/session with 1008 "预期路径为 /v1/session"
     /// (server/__init__.py `websocket`), before any session exists. So a
     /// request to another path tells it apart from Docker Desktop, a web
     /// server or any other program, without a session, keys or a frame.
@@ -217,7 +217,7 @@ public final class BrainProcess {
         let finished = DispatchSemaphore(value: 0)
         task.receive { _ in
             let reason = task.closeReason.map { String(decoding: $0, as: UTF8.self) }
-            let isBrain = task.closeCode.rawValue == 1008 && reason == "expected /v1/session"
+            let isBrain = task.closeCode.rawValue == 1008 && reason == "预期路径为 /v1/session"
             lock.withLock { answer = isBrain }
             finished.signal()
         }
@@ -258,7 +258,7 @@ public final class BrainProcess {
         do {
             try p.run()
         } catch {
-            return .failed("Could not start the brain (\(cmd.executable)): \(error.localizedDescription)")
+            return .failed("无法启动大脑（\(cmd.executable)）：\(error.localizedDescription)")
         }
         process = p
         setOwner((token, host, port, requested ?? port))

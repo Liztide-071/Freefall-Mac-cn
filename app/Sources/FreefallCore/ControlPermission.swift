@@ -20,8 +20,8 @@ public enum ControlPermission {
     /// One line under the permission row, nil where the old name still holds.
     public static func note(_ v: OperatingSystemVersion = ProcessInfo.processInfo.operatingSystemVersion) -> String? {
         guard movesToOverride(v) else { return nil }
-        return "On this macOS, Accessibility for apps like Freefall is called \(overrideName). "
-            + "You can choose only the apps Freefall may control (Ask First or At Any Time) "
-            + "instead of Bypass System Protections."
+        return "在此 macOS 上，Freefall 这类应用的「辅助功能」被称为 \(overrideName)。"
+            + "你只能选择 Freefall 可以控制的应用（先询问或随时）"
+            + "，而不是「绕过系统保护」。"
     }
 }
